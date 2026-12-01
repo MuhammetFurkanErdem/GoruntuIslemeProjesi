@@ -29,6 +29,7 @@ GoruntuIslemeProjesi/
 │   ├── HistogramHelper.cs      # Manuel 256-bin histogram, 50'lik kırmızı kılavuzlu çizim ve X→ton dönüşümü
 │   ├── GeometryHelper.cs       # Manuel Ray-Casting Point-in-Polygon, Bilinear İnterpolasyon, 3×3 Alias doldurma
 │   ├── MatrixHelper.cs         # Kısmi pivotlamalı Gauss-Jordan NxN Matris Tersi (MatrisTersiniAl)
+│   ├── FilterHelper.cs         # Saf C# Bulanıklaştırma, Unsharp/Konvolüsyon, Akıllı Normalizasyon, Sobel/Prewitt/Roberts/Compass/Canny/Erosion
 │   ├── ModernTheme.cs          # Minimalist renk paleti, kart, buton ve tipografi sistemi
 │   ├── IdeShellControls.cs     # PillNavButton, SidebarAssignmentItem, ModernSearchBox, IdeTabItem
 │   └── WeekRegistry.cs         # Merkezi Hafta 1–12 ve ödev kayıt listesi
@@ -36,7 +37,10 @@ GoruntuIslemeProjesi/
 ├── Hafta02/                    # 10 Ödev — Parlaklık, Histogram Eşikleme/Kontrast, Poligon, Renklendirme, Gece Görüş, 16M Palet
 ├── Hafta03/                    # 13 Ödev — Geometrik Dönüşümler (Taşıma, Shearing, Aynalama, Ölçekleme, Döndürme, Kırpma)
 ├── Hafta04/                    # 1 Ödev — 8 Noktalı Perspektif Düzeltme (Gauss-Jordan 8×8) & 9 Komşulu Alias Giderme
-└── Hafta05/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
+├── Hafta05/                    # 7 Ödev — Mean/Median/Gauss (σ), Buzlu Cam Sansür, Poligon Bulanıklaştırma, Blur Fırçası, Mod & Piramit
+├── Hafta06/                    # 6 Ödev — Unsharp Masking, 3×3–11×11 Netleştirme, Akıllı Normalizasyon, Poligon, Sharpen Aracı & Swap
+├── Hafta07/                    # 6 Ödev — 5 Kenar Algoritması, 360° (10°) Açı Renklendirme, Lab Merkezi, 3 Matris Compass, Açı Ölçümü & List<int[,]>
+└── Hafta08/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
 ```
 
 ---
@@ -49,9 +53,9 @@ GoruntuIslemeProjesi/
 | **Hafta 2** | ✅ `10/10 Ödev` | Dinamik Parlaklık, Çift Sürgülü Gri/RGB Histogramlı Eşikleme, Histogram Sıkıştırma & Mouse RGB, Gri & Renkli Histogram Kontrastı vs Formül, Ray-Casting Poligon İçi İşlemler, RGB Histogramları, 10 Nokta S/B Renklendirme, Gece Görüş (Pivot M), 16M Renk Paleti |
 | **Hafta 3** | ✅ `13/13 Ödev` | Mouse ile Taşıma (İki Tık & Canlı), 4 Kenardan Kayıpsız Shearing, İki Nokta Ekseninde Aynalama, Oranlı Büyütme & Alias Çözümü, İki Noktayla Kırpma, Yüzde Küçültme, Nokta Etrafında Döndürme, 8 Tutamaçlı Ölçekleme, Nearest vs Bilinear (4×), Canlı Çerçeveli Döndürme, Açısız 3-Shear Döndürme, Alias Doldurma & Köşeden Döndürme, Kesikli Çizgiyle Kırpma |
 | **Hafta 4** | ✅ `1/1 Ödev` | Mouse ile 8 Nokta Seçerek Perspektif Düzeltme (Gauss-Jordan 8×8 Matris Tersi), 9 Komşulu (3×3) Alias Giderme ve Ters Haritalama + Bilinear İnterpolasyon |
-| **Hafta 5** | ⏳ Bekliyor | Uzamsal Filtreleme ve Konvolüsyon (Ortalama, Medyan, Gauss) *(Planlandı)* |
-| **Hafta 6** | ⏳ Bekliyor | Keskinleştirme ve Kenar Bulma Operatörleri (Sobel, Prewitt, Laplacian) *(Planlandı)* |
-| **Hafta 7** | ⏳ Bekliyor | Gürültü Modelleri ve Gürültü Giderme Filtreleri *(Planlandı)* |
+| **Hafta 5** | ✅ `7/7 Ödev` | 4 Resimde Mean/Median/Gauss (3×3–9×9), Poligon Reklam Alanı Buzlu Cam Sansürleme, Dinamik Gauss (σ) Analizi, Poligon Dışını Bulanıklaştırma, Etkileşimli Blur Fırçası (Size/Shape/Edge/Intensity), Mod Filtresi, Piramit Matrisi (`1,3,5,7...`) |
+| **Hafta 6** | ✅ `6/6 Ödev` | Mean/Median/Gauss Unsharp Masking, 3×3–11×11 Aşamalı Netleştirme, Uç Nokta Korumalı & Orijinal Aralıklı Akıllı Normalizasyon, Poligon İçi Net/Dışı Bulanık, Etkileşimli Sharpen Aracı, İç↔Dış Swap Destekli Bölge Netleştirme/Bulanıklaştırma |
+| **Hafta 7** | ✅ `6/6 Ödev` | 5 Kenar Algoritması Karşılaştırması (Sobel, Prewitt, 5 Aşamalı Canny, Blur & Aşındırma Farkı), 360° Çizgi Açısı Renklendirme & 10° Skala Grafiği, 6.–7. Hafta Algoritma Laboratuvarı, Compass/Kirsch/Robinson Renkli Kenarlar, Düz/Dağınık Çizgide Sobel vs Compass Açı Ölçümü, `List<int[,]>` vs 2B Dizi Sınır Bulma |
 | **Hafta 8** | ⏳ Bekliyor | Morfolojik İşlemler (Aşındırma, Genişletme, Açma, Kapama) *(Planlandı)* |
 | **Hafta 9** | ⏳ Bekliyor | Bölütleme (Otsu, Adaptif Eşikleme, Bölge Büyütme) *(Planlandı)* |
 | **Hafta 10** | ⏳ Bekliyor | Renk Uzayları ve Renkli Görüntü İşleme (RGB, HSV, YCbCr) *(Planlandı)* |

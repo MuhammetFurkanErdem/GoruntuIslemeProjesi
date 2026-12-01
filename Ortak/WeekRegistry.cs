@@ -2,6 +2,9 @@ using GoruntuIslemeProjesi.Hafta01;
 using GoruntuIslemeProjesi.Hafta02;
 using GoruntuIslemeProjesi.Hafta03;
 using GoruntuIslemeProjesi.Hafta04;
+using GoruntuIslemeProjesi.Hafta05;
+using GoruntuIslemeProjesi.Hafta06;
+using GoruntuIslemeProjesi.Hafta07;
 
 namespace GoruntuIslemeProjesi.Ortak;
 
@@ -135,10 +138,72 @@ public static class WeekRegistry
                 [
                     new("H04_O01", 4, 1, "01", "8 Noktalı Perspektif Düzeltme", "H4 · Ödev 1",
                         "Gauss-Jordan 8×8 matris tersi, 9 komşu alias doldurma ve ters Bilinear.", () => new FrmHafta04Odev01())
+                ]),
+
+            new(
+                WeekNumber: 5,
+                Title: "Hafta 5",
+                TopicSummary: "Bulanıklaştırma filtreleri: Mean, Median ve dinamik Gauss (σ) karşılaştırması, mouse poligon ile buzlu cam sansürleme, nesne dışını bulanıklaştırma, etkileşimli Blur fırçası, Mod filtresi ve Piramit matrisi.",
+                Assignments:
+                [
+                    new("H05_O01", 5, 1, "01", "4 Resimde Mean, Median ve Gauss", "H5 · Ödev 1",
+                        "4 kategori slotta 3×3–9×9 Mean, Median ve Gauss karşılaştırması ve süreleri.", () => new FrmHafta05Odev01()),
+                    new("H05_O03", 5, 2, "03", "Poligon Reklam Alanı Buzlu Cam", "H5 · Ödev 3",
+                        "Mouse ile seçilen kapalı reklam bölgesine yoğun buzlu cam sansürü uygular.", () => new FrmHafta05Odev03()),
+                    new("H05_O04", 5, 3, "04", "Gauss Standart Sapma (σ) Analizi", "H5 · Ödev 4",
+                        "Dinamik Gauss çekirdek tablosu ve σ = 0.5, 1.0, 2.0, 4.0 karşılaştırması.", () => new FrmHafta05Odev04()),
+                    new("H05_O05", 5, 4, "05", "Poligon Dışını Bulanıklaştırma", "H5 · Ödev 5",
+                        "Seçili bina/nesnenin içi net kalır, dışı Mean/Median/Gauss ile bulanıklaşır.", () => new FrmHafta05Odev05()),
+                    new("H05_O06", 5, 5, "06", "Etkileşimli Blur Fırçası (Tool)", "H5 · Ödev 6",
+                        "Size, Kare/Daire, Edge feathering, Intensity ve algoritma seçenekli canlı fırça.", () => new FrmHafta05Odev06()),
+                    new("H05_O07", 5, 6, "07", "Mod Filtresi ve Karşılaştırma", "H5 · Ödev 7",
+                        "En sık tekrarlanan gri tona göre Mod filtresi vs Mean ve Median (2×2).", () => new FrmHafta05Odev07()),
+                    new("H05_O08", 5, 7, "08", "Piramit Matrisi ile Bulanıklaştırma", "H5 · Ödev 8",
+                        "1, 3, 5, 7... halkalı dinamik piramit matrisi tablosu ve Gauss karşılaştırması.", () => new FrmHafta05Odev08())
+                ]),
+
+            new(
+                WeekNumber: 6,
+                Title: "Hafta 6",
+                TopicSummary: "Netleştirme algoritmaları: Mean/Median/Gauss Unsharp Masking, 3×3–11×11 aşamalı netleştirme, uç nokta korumalı akıllı normalizasyon, poligon içi net/dışı bulanık, etkileşimli Sharpen aracı ve Swap bölge aracı.",
+                Assignments:
+                [
+                    new("H06_O01", 6, 1, "01", "Unsharp Masking (Mean/Med/Gauss)", "H6 · Ödev 1",
+                        "Orijinal, Bulanık, Kenar ve Netleştirilmiş 4 aşamalı Unsharp Masking.", () => new FrmHafta06Odev01()),
+                    new("H06_O02", 6, 2, "02", "Aşamalı Matris Boyutu Netleştirme", "H6 · Ödev 2",
+                        "Bulanık görüntüde 3×3, 5×5, 7×7, 9×9 ve 11×11 netleştirme kıyaslaması.", () => new FrmHafta06Odev02()),
+                    new("H06_O03", 6, 3, "03", "Akıllı Normalizasyonlu Netleştirme", "H6 · Ödev 3",
+                        "Konvolüsyon & Unsharp ham R/G/B uçları, uç korumalı ve orijinal aralık normalizasyonu.", () => new FrmHafta06Odev03()),
+                    new("H06_O04", 6, 4, "04", "Poligon İçi Net, Dışı Bulanık", "H6 · Ödev 4",
+                        "Çokgen/dikdörtgen içi netleştirme, dışı bulanıklaştırma için çift algoritma paneli.", () => new FrmHafta06Odev04()),
+                    new("H06_O05", 6, 5, "05", "Etkileşimli Sharpen Aracı (Tool)", "H6 · Ödev 5",
+                        "Size, Kare/Daire, Edge, Intensity ve Unsharp/Konvolüsyon canlı netleştirme fırçası.", () => new FrmHafta06Odev05()),
+                    new("H06_O06", 6, 6, "06", "Swap Destekli Bölge Net/Bulanık", "H6 · Ödev 6",
+                        "Poligon/dikdörtgen kenar göster/gizle ve tek tıkla İç↔Dış Swap geçişi.", () => new FrmHafta06Odev06())
+                ]),
+
+            new(
+                WeekNumber: 7,
+                Title: "Hafta 7",
+                TopicSummary: "Kenar bulma algoritmaları: Sobel, Prewitt, Roberts Cross, 5 aşamalı Canny, Bulanıklaştırma/Aşındırma farkı, 360° (10° skalalı) açı renklendirme, Compass/Kirsch/Robinson renkli kenarlar, çizgi açı ölçümü ve List<int[,]> sınır bulma.",
+                Assignments:
+                [
+                    new("H07_O01", 7, 1, "01", "5 Kenar Bulma Karşılaştırması", "H7 · Ödev 1",
+                        "5 slotlu galeride Sobel, Prewitt, Canny, Bulanıklaştırma ve Aşındırma kenarları.", () => new FrmHafta07Odev01()),
+                    new("H07_O02", 7, 2, "02", "360° Çizgi Açısı Renklendirme (10°)", "H7 · Ödev 2",
+                        "Sobel ve Compass ile 10° dilimli açı renklendirme + resim dışı 0°–350° renk skalası.", () => new FrmHafta07Odev02()),
+                    new("H07_O03", 7, 3, "03", "6. & 7. Hafta Algoritma Merkezi", "H7 · Ödev 3",
+                        "Unsharp, Konvolüsyon, Sobel Gx/Gy/Gxy, Prewitt, Roberts ve Compass kıyaslama labı.", () => new FrmHafta07Odev03()),
+                    new("H07_O04", 7, 4, "04", "3 Matrisle Renkli Compass Kenar", "H7 · Ödev 4",
+                        "Compass, Kirsch ve Robinson şablonlarıyla 8 yönlü renkli veya tek renk kenar bulma.", () => new FrmHafta07Odev04()),
+                    new("H07_O05", 7, 5, "05", "Çizgi Açı Ölçümü: Sobel vs Compass", "H7 · Ödev 5",
+                        "Siyah tuvalde düz/dağınık çizgide Sobel (2 matris) vs Compass (8 matris) açı hatası.", () => new FrmHafta07Odev05()),
+                    new("H07_O06", 7, 6, "06", "List<int[,]> Yeniden Düzenli Sınır", "H7 · Ödev 6",
+                        "Anlamlı Türkçe isimlerle List<int[,]> sınır bulma vs Eski 2B Dizi (int[8,9]).", () => new FrmHafta07Odev06())
                 ])
         };
 
-        for (int week = 5; week <= 12; week++)
+        for (int week = 8; week <= 12; week++)
         {
             list.Add(new WeekDescriptor(
                 WeekNumber: week,
