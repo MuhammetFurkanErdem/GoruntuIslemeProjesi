@@ -24,20 +24,19 @@ GoruntuIslemeProjesi/
 ├── AnaForm.cs                  # Üst Baloncuklu Navbar + Sol Kenar Çubuğu + IDE Sekmeli Çalışma Alanı
 ├── AGENT_RULES.md              # Proje mimari ve geliştirme kuralları
 ├── Ortak/
-│   ├── ImageHelper.cs          # Güvenli resim yükleme/kaydetme, Clamp, ToGrayscale, Dispose yönetimi
+│   ├── FastBitmap.cs           # LockBits tabanlı hızlı saf C# piksel tamponu
+│   ├── ImageHelper.cs          # Güvenli resim açma/kaydetme, Clamp, ToGrayscale, Zoom koordinat dönüşümü
+│   ├── HistogramHelper.cs      # Manuel 256-bin histogram, 50'lik kırmızı kılavuzlu çizim ve X→ton dönüşümü
+│   ├── GeometryHelper.cs       # Manuel Ray-Casting Point-in-Polygon, Bilinear İnterpolasyon, 3×3 Alias doldurma
+│   ├── MatrixHelper.cs         # Kısmi pivotlamalı Gauss-Jordan NxN Matris Tersi (MatrisTersiniAl)
 │   ├── ModernTheme.cs          # Minimalist renk paleti, kart, buton ve tipografi sistemi
 │   ├── IdeShellControls.cs     # PillNavButton, SidebarAssignmentItem, ModernSearchBox, IdeTabItem
 │   └── WeekRegistry.cs         # Merkezi Hafta 1–12 ve ödev kayıt listesi
-├── Hafta01/
-│   ├── FrmHafta01Odev1.cs      # Değişken Boyutlu Matris Gradyan Görüntüsü
-│   ├── FrmHafta01Odev2.cs      # Değişken Boyutlu İkili Daire Matrisi
-│   ├── FrmHafta01Odev3.cs      # Uzamsal Örnekleme ve Renk Nicemleme
-│   ├── FrmHafta01Odev4.cs      # Gri Mozaik Ortalama ile Küçültme (canlı f_gray(i, j))
-│   ├── FrmHafta01Odev5.cs      # RGB Yapay Renklendirme Bantları (R00, 0G0, 00B)
-│   ├── FrmHafta01Odev6.cs      # RGB Bantlarının Gri Ton Gösterimi (RRR, GGG, BBB)
-│   ├── FrmHafta01Odev7.cs      # RGB Bant Sıralaması Değiştirme / Kanal Permütasyonu
-│   └── FrmHafta01Odev8.cs      # Bit Derinliği (8–1 Bit Gri/RGB) ve Sayfa 71 Çözünürlük Denemesi
-└── Hafta02/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
+├── Hafta01/                    # 8 Ödev — Temel Matrisler, Örnekleme, RGB Bantları, Bit Derinliği
+├── Hafta02/                    # 10 Ödev — Parlaklık, Histogram Eşikleme/Kontrast, Poligon, Renklendirme, Gece Görüş, 16M Palet
+├── Hafta03/                    # 13 Ödev — Geometrik Dönüşümler (Taşıma, Shearing, Aynalama, Ölçekleme, Döndürme, Kırpma)
+├── Hafta04/                    # 1 Ödev — 8 Noktalı Perspektif Düzeltme (Gauss-Jordan 8×8) & 9 Komşulu Alias Giderme
+└── Hafta05/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
 ```
 
 ---
@@ -47,9 +46,9 @@ GoruntuIslemeProjesi/
 | Hafta | Durum | Kapsam / Ödev Başlıkları |
 | :---: | :---: | :--- |
 | **Hafta 1** | ✅ `8/8 Ödev` | Matris Gradyan, İkili Daire Matrisi, Örnekleme & Renk Nicemleme, Gri Mozaik Ortalama, RGB Yapay Renklendirme Bantları, RGB Gri-Ton Bantları, RGB Bant Sıralaması Değiştirme, Bit Derinliği (8–1 Bit Gri/RGB) & Çözünürlük |
-| **Hafta 2** | ⏳ Bekliyor | Nokta İşlemleri, Parlaklık / Kontrast ve Eşikleme Uygulamaları *(Planlandı)* |
-| **Hafta 3** | ⏳ Bekliyor | Histogram Hesaplama, Histogram Eşitleme ve Germe *(Planlandı)* |
-| **Hafta 4** | ⏳ Bekliyor | Geometrik Dönüşümler (Öteleme, Döndürme, Ölçekleme, Aynalama) *(Planlandı)* |
+| **Hafta 2** | ✅ `10/10 Ödev` | Dinamik Parlaklık, Çift Sürgülü Gri/RGB Histogramlı Eşikleme, Histogram Sıkıştırma & Mouse RGB, Gri & Renkli Histogram Kontrastı vs Formül, Ray-Casting Poligon İçi İşlemler, RGB Histogramları, 10 Nokta S/B Renklendirme, Gece Görüş (Pivot M), 16M Renk Paleti |
+| **Hafta 3** | ✅ `13/13 Ödev` | Mouse ile Taşıma (İki Tık & Canlı), 4 Kenardan Kayıpsız Shearing, İki Nokta Ekseninde Aynalama, Oranlı Büyütme & Alias Çözümü, İki Noktayla Kırpma, Yüzde Küçültme, Nokta Etrafında Döndürme, 8 Tutamaçlı Ölçekleme, Nearest vs Bilinear (4×), Canlı Çerçeveli Döndürme, Açısız 3-Shear Döndürme, Alias Doldurma & Köşeden Döndürme, Kesikli Çizgiyle Kırpma |
+| **Hafta 4** | ✅ `1/1 Ödev` | Mouse ile 8 Nokta Seçerek Perspektif Düzeltme (Gauss-Jordan 8×8 Matris Tersi), 9 Komşulu (3×3) Alias Giderme ve Ters Haritalama + Bilinear İnterpolasyon |
 | **Hafta 5** | ⏳ Bekliyor | Uzamsal Filtreleme ve Konvolüsyon (Ortalama, Medyan, Gauss) *(Planlandı)* |
 | **Hafta 6** | ⏳ Bekliyor | Keskinleştirme ve Kenar Bulma Operatörleri (Sobel, Prewitt, Laplacian) *(Planlandı)* |
 | **Hafta 7** | ⏳ Bekliyor | Gürültü Modelleri ve Gürültü Giderme Filtreleri *(Planlandı)* |

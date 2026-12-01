@@ -192,4 +192,88 @@ public static class ImageHelper
             oldImage.Dispose();
         }
     }
+
+    /// <summary>
+    /// Zoom veya Stretch modundaki PictureBox içinde görüntünün gerçek çizim dikdörtgenini hesaplar.
+    /// </summary>
+    public static RectangleF GetImageDisplayRectangle(PictureBox pb)
+    {
+        if (pb.Image is null || pb.ClientSize.Width <= 0 || pb.ClientSize.Height <= 0)
+        {
+            return RectangleF.Empty;
+        }
+
+        int imgW = pb.Image.Width;
+        int imgH = pb.Image.Height;
+        int boxW = pb.ClientSize.Width;
+        int boxH = pb.ClientSize.Height;
+
+        if (pb.SizeMode == PictureBoxSizeMode.StretchImage)
+        {
+            return new RectangleF(0, 0, boxW, boxH);
+        }
+
+        if (pb.SizeMode == PictureBoxSizeMode.Normal || pb.SizeMode == PictureBoxSizeMode.AutoSize)
+        {
+            return new RectangleF(0, 0, imgW, imgH);
+        }
+
+        if (pb.SizeMode == PictureBoxSizeMode.CenterImage)
+        {
+            return new RectangleF((boxW - imgW) / 2f, (boxH - imgH) / 2f, imgW, imgH);
+        }
+
+        // PictureBoxSizeMode.Zoom
+        float scale = Math.Min((float)boxW / imgW, (float)boxH / imgH);
+        float dispW = imgW * scale;
+        float dispH = imgH * scale;
+        float offsetX = (boxW - dispW) / 2f;
+        float offsetY = (boxH - dispH) / 2f;
+        return new RectangleF(offsetX, offsetY, dispW, dispH);
+    }
+
+    /// <summary>
+    /// Zoom/Stretch PictureBox üzerindeki ekran fare koordinatını (e.X, e.Y) gerçek Bitmap piksel koordinatına çevirir.
+    /// Fare görüntü alanı dışındaysa null (veya clampToBounds=true ise en yakın kenar pikseli) döner.
+    /// </summary>
+    public static Point? TranslateZoomMousePosition(PictureBox pb, Point mousePos, bool clampToBounds = false)
+    {
+        if (pb.Image is null) return null;
+
+        RectangleF disp = GetImageDisplayRectangle(pb);
+        if (disp.Width <= 0 || disp.Height <= 0) return null;
+
+        if (!clampToBounds &&
+            (mousePos.X < disp.Left || mousePos.X >= disp.Right ||
+             mousePos.Y < disp.Top || mousePos.Y >= disp.Bottom))
+        {
+            return null;
+        }
+
+        float normX = (mousePos.X - disp.Left) / disp.Width;
+        float normY = (mousePos.Y - disp.Top) / disp.Height;
+
+        int imgX = (int)Math.Floor(normX * pb.Image.Width);
+        int imgY = (int)Math.Floor(normY * pb.Image.Height);
+
+        imgX = Math.Clamp(imgX, 0, pb.Image.Width - 1);
+        imgY = Math.Clamp(imgY, 0, pb.Image.Height - 1);
+
+        return new Point(imgX, imgY);
+    }
+
+    /// <summary>
+    /// Gerçek Bitmap piksel koordinatını PictureBox ekran koordinatına çevirir (overlay çizimleri için).
+    /// </summary>
+    public static PointF ImageToPictureBoxPoint(PictureBox pb, PointF imagePoint)
+    {
+        if (pb.Image is null) return PointF.Empty;
+
+        RectangleF disp = GetImageDisplayRectangle(pb);
+        if (disp.Width <= 0 || disp.Height <= 0) return PointF.Empty;
+
+        float sx = disp.Left + (imagePoint.X / pb.Image.Width) * disp.Width;
+        float sy = disp.Top + (imagePoint.Y / pb.Image.Height) * disp.Height;
+        return new PointF(sx, sy);
+    }
 }
