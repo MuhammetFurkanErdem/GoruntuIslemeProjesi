@@ -8,6 +8,8 @@ using GoruntuIslemeProjesi.Hafta07;
 using GoruntuIslemeProjesi.Hafta08;
 using GoruntuIslemeProjesi.Hafta09;
 using GoruntuIslemeProjesi.Hafta10;
+using GoruntuIslemeProjesi.Hafta11;
+using GoruntuIslemeProjesi.Hafta12;
 
 namespace GoruntuIslemeProjesi.Ortak;
 
@@ -269,17 +271,30 @@ public static class WeekRegistry
                         "Sadece 0. Bit (&128) vs 0. Bit hariç 7 Bit (&127) ve 8-bit etkileşimli CheckBox maskesi.", () => new FrmHafta10Odev04()),
                     new("H10_O05", 10, 5, "05", "Bit Shift (Bitsel Kaydırma)", "H10 · Ödev 5",
                         "Sola (<<) / Sağa (>>) 1–7 bit mantıksal/dairesel kaydırma ve canlı piksel ikili dönüşümü.", () => new FrmHafta10Odev05())
+                ]),
+
+            new(
+                WeekNumber: 11,
+                Title: "Hafta 11",
+                TopicSummary: "Dönüşüm algoritmaları (Hough Transform): Kartezyen parametre uzayı (c = -mx + y), Polar Hough doğru tespiti (ρ = x·cosθ + y·sinθ, ısı haritası & NMS) ve 3B akümülatör A[a, b, r] ile Hough daire tespiti.",
+                Assignments:
+                [
+                    new("H11_O01", 11, 1, "01", "Hough Doğru Tespiti (Kartezyen & Polar)", "H11 · Uyg 1",
+                        "c = -mx + y parametre uzayı ve ρ = x·cosθ + y·sinθ akümülatör ısı haritası ile doğru tespiti.", () => new FrmHafta11Odev01()),
+                    new("H11_O02", 11, 2, "02", "Hough Daire Tespiti (3B Akümülatör)", "H11 · Uyg 2",
+                        "Gri → Gauss → Canny → A[a, b, r] akümülatörü ile arka planda daire merkezi ve yarıçap tespiti.", () => new FrmHafta11Odev02())
+                ]),
+
+            new(
+                WeekNumber: 12,
+                Title: "Hafta 12",
+                TopicSummary: "Yapay Sinir Ağları (YSA): 2-2-1 Sigmoid çok katmanlı algılayıcı, Slayt 45 başlangıç ağırlıklarıyla 1. iterasyon adım adım momentumlu geri yayılım raporu, XOR eğitimi, MSE hata grafiği ve canlı ağ diyagramı.",
+                Assignments:
+                [
+                    new("H12_O01", 12, 1, "01", "XOR Yapay Sinir Ağı (YSA & Geri Yayılım)", "H12 · Uyg 1",
+                        "2-2-1 Sigmoid YSA: adım adım 6 ondalıklı çözüm, XOR eğitimi, MSE hata grafiği ve canlı ağ şeması.", () => new FrmHafta12Odev01())
                 ])
         };
-
-        for (int week = 11; week <= 12; week++)
-        {
-            list.Add(new WeekDescriptor(
-                WeekNumber: week,
-                Title: $"Hafta {week}",
-                TopicSummary: "Bu hafta henüz eklenmedi. İlgili haftanın ödevleri geliştirildiğinde burada listelenecektir.",
-                Assignments: Array.Empty<AssignmentDescriptor>()));
-        }
 
         return list;
     }

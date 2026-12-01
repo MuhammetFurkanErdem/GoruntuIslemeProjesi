@@ -45,12 +45,13 @@ GoruntuIslemeProjesi/
 ├── Hafta08/                    # 4 Ödev — Ceviz/Fındık Sayımı, Arka Plan & Manzara, 9'luk/5'lik & RGB Morfoloji, Madeni Para & Yazı/Tura
 ├── Hafta09/                    # 12 Ödev — Gece Görüş, Gölgeli Yazı, Resim Toplama, YSA Bant, Sapma Açısı, Ağaç/İnsan, Filigran, Foto-Kapan, Cam Yansıma
 ├── Hafta10/                    # 5 Ödev — AND Maskeleme, Günlük Yaşam AND/NAND/OR/NOR/XOR, 0.&5. Bit, 7-Bit Yansıtma & Bit Shift
-└── Hafta11/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
+├── Hafta11/                    # 2 Uygulama — Hough Doğru Tespiti (Kartezyen & Polar Isı Haritası) ve 3B Hough Daire Tespiti
+└── Hafta12/                    # 1 Uygulama — XOR Problemini Çözen 2-2-1 Yapay Sinir Ağı (Adım Adım Geri Yayılım, MSE Grafiği & Canlı Ağ Şeması)
 ```
 
 ---
 
-## Haftalık İlerleme Tablosu
+## Haftalık İlerleme Tablosu — `12/12 Hafta · Toplam 75 Uygulama Tamamlandı`
 
 | Hafta | Durum | Kapsam / Ödev Başlıkları |
 | :---: | :---: | :--- |
@@ -64,8 +65,9 @@ GoruntuIslemeProjesi/
 | **Hafta 8** | ✅ `4/4 Ödev` | Ceviz & Fındık Sayımı (CCL + 5+ Galeri), Düz Duvar Arka Plan Ayırma & Manzara Birleştirme, 9'luk Kare vs 5'lik Artı Tuz-Biber & RGB Aralıklı Morfoloji, Madeni Para Sayımı (`25 kr, 50 kr, 1 TL`, `x1/x2/y1/y2`) & Yazı/Tura Tespiti |
 | **Hafta 9** | ✅ `12/12 Ödev` | Gece Görüş Kamerası (Sabit + Normalizasyon), Gölgeli Kağıttan Yazı Okuma, İki Resmi Toplama (Manuel/Otomatik/Normalizasyon), Gölgeli Bantta 2 Renkli (YSA) Ayırma, Hareket Sensörü & Kamera Sapma Açısı (`Pan°/Tilt°`), Ağaç vs İnsan Ayrımı & `+` Artikıl, Işığa Dayanıklı Fabrika Otomasyonu, Çapraz & Saydam Filigran, Gelişmiş Gölgeli Yazı (Division & Sauvola/Adaptif), Otomatik Zoomlu Foto-Kapan, Camdaki Yansımayı Kaldırma, Büyük Nesne Filtreli Foto-Kapan |
 | **Hafta 10** | ✅ `5/5 Ödev` | Mantıksal AND Maskeleme (Slayt 25 / Dış Bulanık / Hedef Büyüteç), Günlük Yaşam AND/NAND/OR/NOR/XOR Uygulamaları (Endüstriyel Masa, Grafik Bindirme, Sabit Sayı), `0.` ve `5.` Bit Çıkarma/Ekleme, `0.` Biti Gizleyip Diğer `7` Biti Yansıtma (`& 127`), Bit Shift (`<<`, `>>`, Mantıksal / Rotate + Canlı 8-Bit Dönüşüm) |
-| **Hafta 11** | ⏳ Bekliyor | Frekans Uzayı Temelleri ve Filtreleme *(Planlandı)* |
-| **Hafta 12** | ⏳ Bekliyor | Özellik Çıkarma, Nesne Etiketleme ve Dönem Sonu Uygulamaları *(Planlandı)* |
+| **Hafta 11** | ✅ `2/2 Uygulama` | Hough Doğru Tespiti (Slayt 10–11 Kartezyen `c = -mx + y` Parametre Uzayı & Polar `ρ = x·cosθ + y·sinθ` Akümülatör Isı Haritası + NMS), Hough Daire Tespiti (Gri → Gauss → Canny → 3B Akümülatör `A[a, b, r]`) |
+| **Hafta 12** | ✅ `1/1 Uygulama` | XOR Problemini Çözen 2-2-1 Yapay Sinir Ağı (Slayt 45 Başlangıç Ağırlıkları, 6 Ondalıklı Adım Adım Momentumlu Geri Yayılım Raporu, MSE Hata Grafiği, 4 XOR Tahmin Tablosu ve Canlı Ağ Diyagramı) |
+| **TOPLAM** | 🏆 **`75/75`** | **12 Haftanın Tamamı Tek C# `.NET 8 Windows Forms` (`.exe`) Uygulamasında Tamamlandı** |
 
 ---
 
