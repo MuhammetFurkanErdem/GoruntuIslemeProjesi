@@ -30,6 +30,8 @@ GoruntuIslemeProjesi/
 │   ├── GeometryHelper.cs       # Manuel Ray-Casting Point-in-Polygon, Bilinear İnterpolasyon, 3×3 Alias doldurma
 │   ├── MatrixHelper.cs         # Kısmi pivotlamalı Gauss-Jordan NxN Matris Tersi (MatrisTersiniAl)
 │   ├── FilterHelper.cs         # Saf C# Bulanıklaştırma, Unsharp/Konvolüsyon, Akıllı Normalizasyon, Sobel/Prewitt/Roberts/Compass/Canny/Erosion
+│   ├── MorphologyHelper.cs     # Saf C# Bağlı Bileşen Etiketleme (CCL), 9'luk Kare / 5'lik Artı & RGB Aralıklı Morfoloji, Otsu, Bilinear
+│   ├── BitwiseHelper.cs        # Saf C# AND/NAND/OR/NOR/XOR, Bit Dilimleme (0..7), Bit Maskeleme ve Bit Shift (Mantıksal / Rotate)
 │   ├── ModernTheme.cs          # Minimalist renk paleti, kart, buton ve tipografi sistemi
 │   ├── IdeShellControls.cs     # PillNavButton, SidebarAssignmentItem, ModernSearchBox, IdeTabItem
 │   └── WeekRegistry.cs         # Merkezi Hafta 1–12 ve ödev kayıt listesi
@@ -40,7 +42,10 @@ GoruntuIslemeProjesi/
 ├── Hafta05/                    # 7 Ödev — Mean/Median/Gauss (σ), Buzlu Cam Sansür, Poligon Bulanıklaştırma, Blur Fırçası, Mod & Piramit
 ├── Hafta06/                    # 6 Ödev — Unsharp Masking, 3×3–11×11 Netleştirme, Akıllı Normalizasyon, Poligon, Sharpen Aracı & Swap
 ├── Hafta07/                    # 6 Ödev — 5 Kenar Algoritması, 360° (10°) Açı Renklendirme, Lab Merkezi, 3 Matris Compass, Açı Ölçümü & List<int[,]>
-└── Hafta08/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
+├── Hafta08/                    # 4 Ödev — Ceviz/Fındık Sayımı, Arka Plan & Manzara, 9'luk/5'lik & RGB Morfoloji, Madeni Para & Yazı/Tura
+├── Hafta09/                    # 12 Ödev — Gece Görüş, Gölgeli Yazı, Resim Toplama, YSA Bant, Sapma Açısı, Ağaç/İnsan, Filigran, Foto-Kapan, Cam Yansıma
+├── Hafta10/                    # 5 Ödev — AND Maskeleme, Günlük Yaşam AND/NAND/OR/NOR/XOR, 0.&5. Bit, 7-Bit Yansıtma & Bit Shift
+└── Hafta11/ ... Hafta12/       # Dönem boyunca haftalık eklenecek modüller
 ```
 
 ---
@@ -56,9 +61,9 @@ GoruntuIslemeProjesi/
 | **Hafta 5** | ✅ `7/7 Ödev` | 4 Resimde Mean/Median/Gauss (3×3–9×9), Poligon Reklam Alanı Buzlu Cam Sansürleme, Dinamik Gauss (σ) Analizi, Poligon Dışını Bulanıklaştırma, Etkileşimli Blur Fırçası (Size/Shape/Edge/Intensity), Mod Filtresi, Piramit Matrisi (`1,3,5,7...`) |
 | **Hafta 6** | ✅ `6/6 Ödev` | Mean/Median/Gauss Unsharp Masking, 3×3–11×11 Aşamalı Netleştirme, Uç Nokta Korumalı & Orijinal Aralıklı Akıllı Normalizasyon, Poligon İçi Net/Dışı Bulanık, Etkileşimli Sharpen Aracı, İç↔Dış Swap Destekli Bölge Netleştirme/Bulanıklaştırma |
 | **Hafta 7** | ✅ `6/6 Ödev` | 5 Kenar Algoritması Karşılaştırması (Sobel, Prewitt, 5 Aşamalı Canny, Blur & Aşındırma Farkı), 360° Çizgi Açısı Renklendirme & 10° Skala Grafiği, 6.–7. Hafta Algoritma Laboratuvarı, Compass/Kirsch/Robinson Renkli Kenarlar, Düz/Dağınık Çizgide Sobel vs Compass Açı Ölçümü, `List<int[,]>` vs 2B Dizi Sınır Bulma |
-| **Hafta 8** | ⏳ Bekliyor | Morfolojik İşlemler (Aşındırma, Genişletme, Açma, Kapama) *(Planlandı)* |
-| **Hafta 9** | ⏳ Bekliyor | Bölütleme (Otsu, Adaptif Eşikleme, Bölge Büyütme) *(Planlandı)* |
-| **Hafta 10** | ⏳ Bekliyor | Renk Uzayları ve Renkli Görüntü İşleme (RGB, HSV, YCbCr) *(Planlandı)* |
+| **Hafta 8** | ✅ `4/4 Ödev` | Ceviz & Fındık Sayımı (CCL + 5+ Galeri), Düz Duvar Arka Plan Ayırma & Manzara Birleştirme, 9'luk Kare vs 5'lik Artı Tuz-Biber & RGB Aralıklı Morfoloji, Madeni Para Sayımı (`25 kr, 50 kr, 1 TL`, `x1/x2/y1/y2`) & Yazı/Tura Tespiti |
+| **Hafta 9** | ✅ `12/12 Ödev` | Gece Görüş Kamerası (Sabit + Normalizasyon), Gölgeli Kağıttan Yazı Okuma, İki Resmi Toplama (Manuel/Otomatik/Normalizasyon), Gölgeli Bantta 2 Renkli (YSA) Ayırma, Hareket Sensörü & Kamera Sapma Açısı (`Pan°/Tilt°`), Ağaç vs İnsan Ayrımı & `+` Artikıl, Işığa Dayanıklı Fabrika Otomasyonu, Çapraz & Saydam Filigran, Gelişmiş Gölgeli Yazı (Division & Sauvola/Adaptif), Otomatik Zoomlu Foto-Kapan, Camdaki Yansımayı Kaldırma, Büyük Nesne Filtreli Foto-Kapan |
+| **Hafta 10** | ✅ `5/5 Ödev` | Mantıksal AND Maskeleme (Slayt 25 / Dış Bulanık / Hedef Büyüteç), Günlük Yaşam AND/NAND/OR/NOR/XOR Uygulamaları (Endüstriyel Masa, Grafik Bindirme, Sabit Sayı), `0.` ve `5.` Bit Çıkarma/Ekleme, `0.` Biti Gizleyip Diğer `7` Biti Yansıtma (`& 127`), Bit Shift (`<<`, `>>`, Mantıksal / Rotate + Canlı 8-Bit Dönüşüm) |
 | **Hafta 11** | ⏳ Bekliyor | Frekans Uzayı Temelleri ve Filtreleme *(Planlandı)* |
 | **Hafta 12** | ⏳ Bekliyor | Özellik Çıkarma, Nesne Etiketleme ve Dönem Sonu Uygulamaları *(Planlandı)* |
 

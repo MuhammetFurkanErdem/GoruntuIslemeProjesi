@@ -5,6 +5,9 @@ using GoruntuIslemeProjesi.Hafta04;
 using GoruntuIslemeProjesi.Hafta05;
 using GoruntuIslemeProjesi.Hafta06;
 using GoruntuIslemeProjesi.Hafta07;
+using GoruntuIslemeProjesi.Hafta08;
+using GoruntuIslemeProjesi.Hafta09;
+using GoruntuIslemeProjesi.Hafta10;
 
 namespace GoruntuIslemeProjesi.Ortak;
 
@@ -200,10 +203,76 @@ public static class WeekRegistry
                         "Siyah tuvalde düz/dağınık çizgide Sobel (2 matris) vs Compass (8 matris) açı hatası.", () => new FrmHafta07Odev05()),
                     new("H07_O06", 7, 6, "06", "List<int[,]> Yeniden Düzenli Sınır", "H7 · Ödev 6",
                         "Anlamlı Türkçe isimlerle List<int[,]> sınır bulma vs Eski 2B Dizi (int[8,9]).", () => new FrmHafta07Odev06())
+                ]),
+
+            new(
+                WeekNumber: 8,
+                Title: "Hafta 8",
+                TopicSummary: "Bağlı bileşen etiketleme (CCL) ve morfolojik işlemler: Ceviz/fındık sayımı, düz duvar arka plan çıkarma & manzara birleştirme, 9'luk kare vs 5'lik artı & RGB aralıklı morfoloji, madeni para sayımı ve yazı/tura tespiti.",
+                Assignments:
+                [
+                    new("H08_O01", 8, 1, "01", "Ceviz ve Fındık Sayımı (5+ Galeri)", "H8 · Ödev 1",
+                        "Ters eşikleme, morfolojik temizleme, CCL ve alan tabanlı Ceviz/Fındık ayrımı.", () => new FrmHafta08Odev01()),
+                    new("H08_O02", 8, 2, "02", "Arka Plan Ayırma & Manzara", "H8 · Ödev 2",
+                        "Mouse ile duvar rengi seçimi, Flood-Fill / Global RGB maske ve manzara birleştirme.", () => new FrmHafta08Odev02()),
+                    new("H08_O03", 8, 3, "03", "9'luk Kare / 5'lik Artı & RGB Morfoloji", "H8 · Ödev 3",
+                        "Tuz-biber şablon kıyaslaması ve RGB kanal aralıklı genişletme/daraltma/kapama.", () => new FrmHafta08Odev03()),
+                    new("H08_O04", 8, 4, "04", "Madeni Para Sayımı & Yazı/Tura", "H8 · Ödev 4",
+                        "x1/x2/y1/y2 çap ölçümüyle 25kr/50kr/1TL toplam tutar ve iç kenar Yazı/Tura tespiti.", () => new FrmHafta08Odev04())
+                ]),
+
+            new(
+                WeekNumber: 9,
+                Title: "Hafta 9",
+                TopicSummary: "Aritmetik operatörler, arka plan çıkarma ve hareket analizi: Gece görüş kamerası, gölgeli yazı okuma, iki resmi toplama, YSA bant ayırma, kamera sapma açısı, ağaç/insan ayrımı, ışığa dayanıklı otomasyon, çapraz filigran, lokal adaptif yazı, otomatik zoomlu ve büyük nesne filtreli foto-kapan, cam yansıma giderme.",
+                Assignments:
+                [
+                    new("H09_O01", 9, 1, "01", "Gece Görüş: Sabit & Normalizasyon", "H9 · Ödev 1",
+                        "Karanlık akışta sabit değer ekleme (+C) ve sürgülü [Alt..255] normalizasyon.", () => new FrmHafta09Odev01()),
+                    new("H09_O02", 9, 2, "02", "Gölgeli Kağıttan Yazı Okuma", "H9 · Ödev 2",
+                        "Arka plan çıkarma → Mutlak Fark → Negatif → TrackBar (170) ile net yazı.", () => new FrmHafta09Odev02()),
+                    new("H09_O03", 9, 3, "03", "İki Resmi Toplama (3 Yöntem)", "H9 · Ödev 3",
+                        "Çift sürgülü manuel, ortalama parlaklıktan otomatik ölçek ve normalizasyon.", () => new FrmHafta09Odev03()),
+                    new("H09_O04", 9, 4, "04", "Gölgeli Bantta 2 Renkli (YSA) Ayırma", "H9 · Ödev 4",
+                        "Boş bant çıkarımı + morfoloji + Otsu ile YSA'ya hazır 0/255 ürün ayırma.", () => new FrmHafta09Odev04()),
+                    new("H09_O05", 9, 5, "05", "Hareket Sensörü & Kamera Sapma Açısı", "H9 · Ödev 5",
+                        "Ekran merkezi (+) ve hedef merkezi (+) arası dx/dy ve Pan° / Tilt° dönme açısı.", () => new FrmHafta09Odev05()),
+                    new("H09_O06", 9, 6, "06", "Ağaç vs İnsan Ayrımı & (+) Artikıl", "H9 · Ödev 6",
+                        "Alan, kompaktlık, en-boy oranı ve parçalanmışlıkla insanı kırmızı (+) ile takip.", () => new FrmHafta09Odev06()),
+                    new("H09_O07", 9, 7, "07", "Işığa Dayanıklı Fabrika Otomasyonu", "H9 · Ödev 7",
+                        "Değişken ortam ışığında klasik sabit eşik vs adaptif kazanç düzeltmeli ayırma.", () => new FrmHafta09Odev07()),
+                    new("H09_O08", 9, 8, "08", "Çapraz ve Saydam Filigran (Watermark)", "H9 · Ödev 8",
+                        "Ayarlanabilir metin, font, renk, -90°..+90° açı, alpha saydamlık ve çapraz döşeme.", () => new FrmHafta09Odev08()),
+                    new("H09_O09", 9, 9, "09", "Gelişmiş Gölgeli Yazı İyileştirme", "H9 · Ödev 9",
+                        "Klasik çıkarma vs Oransal Bölme (Division) vs Lokal Adaptif (Ortalama-C/Sauvola).", () => new FrmHafta09Odev09()),
+                    new("H09_O10", 9, 10, "10", "Otomatik Zoomlu Foto-Kapan", "H9 · Ödev 10",
+                        "Hareketli hedefi daire/(+)/çerçeve ile işaretler ve Bilinear ile zoom panelinde büyütür.", () => new FrmHafta09Odev10()),
+                    new("H09_O11", 9, 11, "11", "Camdaki Yansımayı Kaldırma", "H9 · Ödev 11",
+                        "Poligon/dikdörtgen/otomatik cam maskesiyle oda aydınlık + dış manzara net birleştirme.", () => new FrmHafta09Odev11()),
+                    new("H09_O12", 9, 12, "12", "Büyük Nesne Filtreli Foto-Kapan", "H9 · Ödev 12",
+                        "Morfolojik açma + Min Alan filtresiyle yaprak/sinek eler, büyük nesnelere (+) koyar.", () => new FrmHafta09Odev12())
+                ]),
+
+            new(
+                WeekNumber: 10,
+                Title: "Hafta 10",
+                TopicSummary: "Mantıksal operatörler ve bitsel işlemler: AND maskeleme (dış bulanık & büyüteç), günlük yaşam AND/NAND/OR/NOR/XOR uygulamaları, 0. ve 5. bit çıkarma/ekleme, 0. biti gizleyip 7 biti yansıtma ve Bit Shift (Mantıksal / Rotate).",
+                Assignments:
+                [
+                    new("H10_O01", 10, 1, "01", "AND Maskeleme: Dış Bulanık & Büyütme", "H10 · Ödev 1",
+                        "Dairesel/poligon AND maskesiyle Slayt 25 aydınlatma, dış bulanık ve hedef büyüteci.", () => new FrmHafta10Odev01()),
+                    new("H10_O02", 10, 2, "02", "Günlük Yaşam Mantıksal Operatörler", "H10 · Ödev 2",
+                        "Endüstriyel masa (AND/OR/NOR/XOR), grafik bindirme (OR/XOR) ve sabit sayı maskesi.", () => new FrmHafta10Odev02()),
+                    new("H10_O03", 10, 3, "03", "0. ve 5. Bit Çıkarma ve Ekleme", "H10 · Ödev 3",
+                        "0. Bit (MSB/128) ve 5. Bit (4) düzlemlerini çıkarıp fark ve toplam görüntülerini üretir.", () => new FrmHafta10Odev03()),
+                    new("H10_O04", 10, 4, "04", "0. Biti Gizle, Diğer 7 Biti Yansıt", "H10 · Ödev 4",
+                        "Sadece 0. Bit (&128) vs 0. Bit hariç 7 Bit (&127) ve 8-bit etkileşimli CheckBox maskesi.", () => new FrmHafta10Odev04()),
+                    new("H10_O05", 10, 5, "05", "Bit Shift (Bitsel Kaydırma)", "H10 · Ödev 5",
+                        "Sola (<<) / Sağa (>>) 1–7 bit mantıksal/dairesel kaydırma ve canlı piksel ikili dönüşümü.", () => new FrmHafta10Odev05())
                 ])
         };
 
-        for (int week = 8; week <= 12; week++)
+        for (int week = 11; week <= 12; week++)
         {
             list.Add(new WeekDescriptor(
                 WeekNumber: week,
